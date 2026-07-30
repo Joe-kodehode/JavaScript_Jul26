@@ -1,119 +1,115 @@
-// Conditionals in JavaScript
+// Lesson 3: Recap of week 1
 
-// Section 1: the Typeof operator
+// Section 1: Variables, Data Types and Operators
 
-// const myVariable = "Hello, world";
-// const myVariable = 10;
-const myVariable = true;
+// Scenario: An online store.
 
-// console.log(typeof myVariable);
+const storeName = "Tech Haven";
+const productName = "Wireless Earbuds";
+let productPrice = 900;
+let productQuantity = 4;
+let isInStock = true;
+const productTags = ["audio", "wireless", "accessory"];
+let discount; // undefined
 
-// Section 2: If, else if, else
+console.log(storeName, productPrice, productQuantity, isInStock, productTags);
 
-// Basic "if statement"
+// Operators.
 
-const temperature = -5;
+// Calculate the total value of my wireless earbuds.
 
-if (temperature > 25) {
-  console.log("It's a hot day!");
-} else if (temperature > 15) {
-  console.log("It's a warm day");
-} else if (temperature >= 0) {
-  console.log("It's a chilly day");
+const totalValue = productPrice * productQuantity;
+
+console.log(totalValue);
+
+// Increase the price by 100
+// productPrice = productPrice + 100;
+productPrice += 100;
+console.log(productPrice);
+
+// Decrease our productQuantity by 1 (we sold a product!)
+productQuantity--;
+console.log(productQuantity);
+
+// Find the remainder when total cost is divided by 700
+const remainder = totalValue % 700;
+console.log(totalValue);
+console.log(remainder);
+
+// Section 2: Conditionals and Logical Operators (&& / ||)
+
+// Decide on a promotional messaged based on users basket size.
+
+let basketSize = 1;
+
+if (basketSize > 4000) {
+  console.log("Congratulations, you qualify for a discount!");
+} else if (basketSize > 3500) {
+  console.log("You're close to a discount! Spend 4000 or more!");
 } else {
-  console.log("It's freezing!");
+  console.log("Shop for over 4000 to get a discount!");
 }
 
-if (typeof dataType === "boolean") {
-  console.log("It's a boolean!");
-} else if (typeof dataType === "string") {
-  console.log("It's a string!");
+discount = false;
+isInStock = false;
+productQuantity += 100;
+
+// give the user a 15% discount message in the console IF isInStock is true AND discount is true OR productQuantity is over 10
+
+// if ((isInStock && discount) || productQuantity > 10) {
+//   console.log("You get a 15% discount");
+// }
+
+// if (isInStock && (discount || productQuantity > 10)) {
+//   console.log("You get an 15% discount");
+// }
+
+if ((isInStock && discount) || productQuantity > 10) {
+  console.log("Congrats, you get a 15% discount");
+
+  let discountGiven = productPrice / 15;
+
+  console.log(productPrice);
+} else if ((!isInStock && discount) || productQuantity > 10) {
+  console.log("Sorry, this product is not available");
 }
 
-// Section 3: Logical Operators: AND && and OR ||
+// Ternary
 
-// &&
-const age = 20;
-const hasLicence = true;
+// if basket size is greater than 5000, shippingCost is set to "gratis frakt" otherwise shippingCost is set to "79nok"
 
-if (age >= 18 && hasLicence) {
-  console.log("You are allowed to drive!");
-}
+console.log(basketSize);
 
-// ||
+basketSize += 6000;
 
-const day = "Hamburger";
+const shippingCost = basketSize >= 5000 ? "gratis frakt" : "79kr";
 
-if (day === "Saturday" || day === "Sunday") {
-  console.log("It's the weekend! Yipee!");
-} else if (
-  day === "Monday" ||
-  day === "Tuesday" ||
-  day === "Wednesday" ||
-  day === "Thursday" ||
-  day === "Friday"
-) {
-  console.log("It's a weekday!");
-} else {
-  console.log("Please enter a vaid day!");
-}
+console.log(shippingCost);
 
-// Using both && + ||
+// Switch statement: Display a message based on the product's category.
 
-const referal = false;
-const firstShop = false;
-const premiumMember = true;
+const category = "kitchen";
 
-// if the user has been referred AND it's their first shop, give a discount OR they are a premium member
-
-if ((referal && firstShop) || premiumMember) {
-  console.log("You are eligible for a discount");
-} else {
-  console.log("No discount for you!");
-}
-
-// Section 4: Ternary
-
-const isMember = true;
-
-// if they are a member, they pay $5. If they are not a member, they pay $10
-
-const deliveryCost = isMember ? "$5" : "$10";
-
-console.log(deliveryCost);
-
-// Section 5: Switch case Statements
-
-const fruit = "banana";
-
-switch (fruit) {
-  case "apple":
-    console.log("Apples are delicious!");
+switch (category) {
+  case "accessory":
+    console.log("This product is in our Accessories section");
     break;
-  case "banana":
-    console.log("Bananas are a great source of potassium");
+  case "audio":
+    console.log("This product is in our Audio department");
     break;
-  case "orange":
-    console.log("Oranges are full of vitamin C");
+  case "gadget":
+    console.log("This product is in our gadgets section");
     break;
   default:
-    console.log("Unknown fruit selected.");
+    console.log("Unrecognized category");
 }
 
-// Use if / else if → for complex or varied conditions
-// Use switch → for one variable with many fixed values
+// Section 3: Typeof and Truthy / Falsey
 
-// Section 6: Truthy and Falsey
-
-// In JavaScript, some values are automatically considered "truthy" (true) or "falsey" (false) when used in conditions.
-
-const value = "";
-
-if (value) {
-  console.log("This is true!");
-} else {
-  console.log("This is false!");
-}
+console.log(typeof productName);
+console.log(typeof productPrice);
+console.log(typeof isInStock);
+console.log(typeof productTags);
 
 // True
 // A string with value
@@ -131,23 +127,36 @@ if (value) {
 // Null
 // NaN (Not a number)
 
-// Section 7: Template literal / Template string
+// Section 4: Template String recap
 
-const firstName = "Jebediah";
-const lastName = "Springfield";
-const userLocation = "Springfield";
+const firstName = "Joe";
+const lastName = "Miller";
+const city = "Newcastle";
+const country = "England";
 
-const greeting =
-  "Welcome to our website" +
-  " " +
-  firstName +
-  " " +
-  lastName +
-  " " +
-  "from" +
-  " " +
-  userLocation;
+// Welcome, Alex Miller from London, England
 
-const betterGreeting = `Welcome to my website ${firstName} ${lastName}`;
+// const welcomeMessage =
+//   "welcome, " + firstName + " " + lastName + " from " + city + " " + country;
 
-console.log(betterGreeting);
+const welcomeMessage = `Welcome, ${firstName} ${lastName} from ${city}, ${country}`;
+
+console.log(welcomeMessage);
+
+const productInfo = `We currently have ${productQuantity} ${productName} in stock. The department tags for this product are: ${productTags}`;
+
+console.log(productInfo);
+
+// Section 5: Mixing Ternary and Template String
+
+// if the basket size is over 5000 they get free delivery
+
+// You are eligible for free delivery
+// You aren't eligible for free delivery
+
+basketSize = 5;
+
+// message to user for free delivery. uses ternary for are/arent
+const freeMessage = `You ${basketSize >= 5000 ? "are" : "aren't"} eligible for free delivery.`;
+
+console.log(freeMessage);

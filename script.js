@@ -1,162 +1,162 @@
-// Lesson 3: Recap of week 1
+// Functions
 
-// Section 1: Variables, Data Types and Operators
+// A function is a block of code designed to do one specific task. It lets you write code once and reuse it, keeping your program clean and organized. However, the function won't do anything until you call it / invoke it.
 
-// Scenario: An online store.
+// Section 1: Function Declarations and Hoisting
 
-const storeName = "Tech Haven";
-const productName = "Wireless Earbuds";
-let productPrice = 900;
-let productQuantity = 4;
-let isInStock = true;
-const productTags = ["audio", "wireless", "accessory"];
-let discount; // undefined
+// This function prints a simple greeting to the console when it is called.
 
-console.log(storeName, productPrice, productQuantity, isInStock, productTags);
-
-// Operators.
-
-// Calculate the total value of my wireless earbuds.
-
-const totalValue = productPrice * productQuantity;
-
-console.log(totalValue);
-
-// Increase the price by 100
-// productPrice = productPrice + 100;
-productPrice += 100;
-console.log(productPrice);
-
-// Decrease our productQuantity by 1 (we sold a product!)
-productQuantity--;
-console.log(productQuantity);
-
-// Find the remainder when total cost is divided by 700
-const remainder = totalValue % 700;
-console.log(totalValue);
-console.log(remainder);
-
-// Section 2: Conditionals and Logical Operators (&& / ||)
-
-// Decide on a promotional messaged based on users basket size.
-
-let basketSize = 1;
-
-if (basketSize > 4000) {
-  console.log("Congratulations, you qualify for a discount!");
-} else if (basketSize > 3500) {
-  console.log("You're close to a discount! Spend 4000 or more!");
-} else {
-  console.log("Shop for over 4000 to get a discount!");
+function sayHello() {
+  console.log("Hello world");
 }
 
-discount = false;
-isInStock = false;
-productQuantity += 100;
+sayHello();
 
-// give the user a 15% discount message in the console IF isInStock is true AND discount is true OR productQuantity is over 10
+// Section 2: Arrow Functions
 
-// if ((isInStock && discount) || productQuantity > 10) {
-//   console.log("You get a 15% discount");
-// }
+const arrowFunction = () => {
+  console.log("Hello from the arrow function");
+};
 
-// if (isInStock && (discount || productQuantity > 10)) {
-//   console.log("You get an 15% discount");
-// }
+arrowFunction();
 
-if ((isInStock && discount) || productQuantity > 10) {
-  console.log("Congrats, you get a 15% discount");
+// Section 3: Return and Scope
 
-  let discountGiven = productPrice / 15;
-
-  console.log(productPrice);
-} else if ((!isInStock && discount) || productQuantity > 10) {
-  console.log("Sorry, this product is not available");
+function exampleOne() {
+  console.log(
+    "This function logs a message without returning any value from the function",
+  );
 }
 
-// Ternary
+exampleOne();
 
-// if basket size is greater than 5000, shippingCost is set to "gratis frakt" otherwise shippingCost is set to "79nok"
+function exampleTwo() {
+  const myMessage = "This function returns a message.";
 
-console.log(basketSize);
-
-basketSize += 6000;
-
-const shippingCost = basketSize >= 5000 ? "gratis frakt" : "79kr";
-
-console.log(shippingCost);
-
-// Switch statement: Display a message based on the product's category.
-
-const category = "kitchen";
-
-switch (category) {
-  case "accessory":
-    console.log("This product is in our Accessories section");
-    break;
-  case "audio":
-    console.log("This product is in our Audio department");
-    break;
-  case "gadget":
-    console.log("This product is in our gadgets section");
-    break;
-  default:
-    console.log("Unrecognized category");
+  return myMessage;
 }
 
-// Section 3: Typeof and Truthy / Falsey
+console.log(exampleTwo());
 
-console.log(typeof productName);
-console.log(typeof productPrice);
-console.log(typeof isInStock);
-console.log(typeof productTags);
+// When we use the return keyword, the data leaves the function and is sent to the function call.
 
-// True
-// A string with value
-// A positive number
-// A negative number
-// An array with values inside
-// An empty array
-// An Object with value
-// An empty Object
+// As soon as we run a 'return', we exit the function and no lines below are read.
 
-// False
-// A string with no value
-// Zero
-// Undefined
-// Null
-// NaN (Not a number)
+// Section 4: Functions with Paramaters and Arguments
 
-// Section 4: Template String recap
+// Hard-coded ❌
+function add() {
+  return 3 + 4;
+}
 
-const firstName = "Joe";
-const lastName = "Miller";
-const city = "Newcastle";
-const country = "England";
+console.log(add());
 
-// Welcome, Alex Miller from London, England
+// Soft-coded / Dynamic ✅
 
-// const welcomeMessage =
-//   "welcome, " + firstName + " " + lastName + " from " + city + " " + country;
+function minus(num1, num2) {
+  return num1 - num2;
+}
 
-const welcomeMessage = `Welcome, ${firstName} ${lastName} from ${city}, ${country}`;
+console.log(minus(10, 3));
 
-console.log(welcomeMessage);
+console.log(minus(500, 100));
 
-const productInfo = `We currently have ${productQuantity} ${productName} in stock. The department tags for this product are: ${productTags}`;
+// A greeter function that uses parameters and template literals.
 
-console.log(productInfo);
+const greeter = (name, timeOfDay) => {
+  // return "Good" + " " + timeOfDay + " " + name;
+  return `Good ${timeOfDay} ${name}`;
+};
 
-// Section 5: Mixing Ternary and Template String
+console.log(greeter("Henry", "Evening"));
 
-// if the basket size is over 5000 they get free delivery
+console.log(greeter("Bill", "Afternoon"));
 
-// You are eligible for free delivery
-// You aren't eligible for free delivery
+// 1. Not everyone is called Joe ✅
+// 2. It's not always morning ✅
+// 3. Use a template string instead of many strings added together ✅
 
-basketSize = 5;
+// Section 5: Implicit Return in Arrow Functions
 
-// message to user for free delivery. uses ternary for are/arent
-const freeMessage = `You ${basketSize >= 5000 ? "are" : "aren't"} eligible for free delivery.`;
+// const adder = (num1, num2) => {
+//   return num1 + num2;
+// };
 
-console.log(freeMessage);
+const adder = (num1, num2) => num1 + num2;
+
+console.log(adder(10, 5));
+console.log(adder(256, 123));
+
+// Section 6: Calculator function using Switch
+
+function calculator(num1, num2, operator) {
+  switch (operator) {
+    case "+":
+      return num1 + num2;
+    case "-":
+      return num1 - num2;
+    case "/":
+      return num1 / num2;
+    case "*":
+      return num1 * num2;
+    default:
+      return "Invalid Operator deteced";
+  }
+}
+
+console.log(calculator(10, 5, "+"));
+console.log(calculator(10, 5, "-"));
+console.log(calculator(10, 5, "/"));
+console.log(calculator(10, 5, "*"));
+console.log(calculator(10, 5, "cheese"));
+
+// Section 7: Updating a Global Variabla via a Function
+
+// We're making a game and we want to adjust the player's health.
+
+let health = 100;
+
+const updateHealth = (direction, amount) => {
+  if (direction === "up") {
+    health += amount;
+    if (health > 200) {
+      health = 200;
+    }
+  } else if (direction === "down") {
+    health -= amount;
+    if (health <= 0) {
+      console.log("You died");
+      health = 100;
+    }
+  } else {
+    console.log("error");
+  }
+};
+
+updateHealth("up", 50);
+console.log(health);
+
+updateHealth("up", 300);
+console.log(health);
+
+updateHealth("up", 300);
+console.log(health);
+
+// 1. We want to gain OR lose health ✅
+// 2. It's hard coded to 20. ✅
+// 3. Log "You died" and reset the health to 100 if health reaches 0 ✅
+// 4. Max hp is 200! ✅
+
+// Section 8: Template literal and ternary in a function
+
+// Create a function that checks if a certain fruit is in the array.
+// If it is, console.log "The array does contain the fruit".
+// If it's not, console.log "The array does not contain the fruit."
+
+const fruits = ["Banana", "Apple", "Pear", "Kiwi"];
+
+const checkFruit = (fruit) =>
+  `The array does ${fruits.includes(fruit) ? "" : "not"} include the fruit`;
+
+console.log(checkFruit("Apple"));
+console.log(checkFruit("Grapes"));

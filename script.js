@@ -1,162 +1,110 @@
-// Functions
+// Methods (built-in functions)
 
-// A function is a block of code designed to do one specific task. It lets you write code once and reuse it, keeping your program clean and organized. However, the function won't do anything until you call it / invoke it.
+// A method in JavaScript is a built-in function that you use with a specific type of data, like strings, numbers or arrays. It lets you do something with that data—like change it, check it, copy or access part of it. Some methods alter the original piece of data, others don't alter the original!
 
-// Section 1: Function Declarations and Hoisting
+// Section 1: String Methods
 
-// This function prints a simple greeting to the console when it is called.
+const text = "     Hello, JavaScript World World!     ";
 
-function sayHello() {
-  console.log("Hello world");
-}
+console.log(text.trim()); // removes whitespace from both ends of the string, does not alter original
+console.log(text.toUpperCase()); // converts the string to all uppercase
+console.log(text.toLowerCase()); // converts the string to all lowercase
+console.log(text.indexOf("JavaScript")); // returns the starting index of the passed in string
+console.log(text.slice(5, 10)); //extracts characters from index 5-10. Starting index is included, end index is not included. Does not alter the original.
+console.log(text.replace("World", "Universe")); // replaces the first instance of the passed in word, with the new word
+console.log(text.replaceAll("World", "Galaxy")); // replaces all instances of the passed in word, with the new word
+console.log(text.charCodeAt(6)); // unicode
+console.log(text.repeat(3)); // repeats the string
+console.log(text.length); // returns the number of characters in the string. Starts at 1, not 0! We're not checking index!
 
-sayHello();
+// Section 1.1: Converting a String into an Array
+console.log(text.trim().split(" "));
 
-// Section 2: Arrow Functions
+// Section 1.2: Converting a String into a number
+let numberString = "123.45xyz";
 
-const arrowFunction = () => {
-  console.log("Hello from the arrow function");
-};
+console.log(Number(numberString)); // Return the string turned into a number, returns NaN if any part is invalid
 
-arrowFunction();
+console.log(parseInt(numberString)); // Returns the string as an integer (whole number). Will remove any decimal or text
 
-// Section 3: Return and Scope
+console.log(parseFloat(numberString)); //Returns the string as a float (whole number + decimals). Will remove text
 
-function exampleOne() {
-  console.log(
-    "This function logs a message without returning any value from the function",
-  );
-}
+// Section 2: Array Methods
+const colors = ["Red", "Green", "Blue"];
 
-exampleOne();
+console.log(colors.length);
 
-function exampleTwo() {
-  const myMessage = "This function returns a message.";
+colors.pop(); // remove the last element in the array
+console.log(colors);
+colors.push("Yellow"); // adds a new element to the end of the array
+console.log(colors);
+colors.shift(); // remove the first element in the array
+console.log(colors);
+colors.unshift("Purple"); // adds a new element to the beginning of the array
+console.log(colors);
+colors.splice(0, 2, "Orange", "Pink", "Brown"); // replaces elements in the array. Syntax: splice(starting index, amount to remove, elements to replace with)
+console.log(colors);
+const splicedColors = colors.toSpliced(0, 1, "Chartruse", "Maroon"); // Same as .splice BUT doesn't alter the original!
+console.log(splicedColors);
 
-  return myMessage;
-}
+const unsortedArray = [3, 1, 5, 1, 5, 8, 4, 3];
+// unsortedArray.sort(); // sorts the array, alters the original
+const sortedArray = unsortedArray.toSorted(); // sorts the array, doesn't alter original so we have to store it in a new variable
+console.log(unsortedArray);
+console.log(sortedArray);
+console.log(sortedArray[2]);
+console.log(unsortedArray.at(2)); // returns element at index 2
+console.log(unsortedArray.at(-2)); // returns element 2 in from end of the array
 
-console.log(exampleTwo());
+const reversedArray = sortedArray.toReversed(); // makes a copy of the array and reverses it
+console.log(reversedArray);
+// sortedArray.reverse() // reverses the original array
+// console.log(sortedArray)
 
-// When we use the return keyword, the data leaves the function and is sent to the function call.
+// Section 2.1: Converting an array into a string
+console.log(colors.join(" ")); // converts our array into a string with a space between each word
 
-// As soon as we run a 'return', we exit the function and no lines below are read.
+// Section 3: Number methods
 
-// Section 4: Functions with Paramaters and Arguments
+const myNum = 3.951923470237;
+console.log(myNum.toFixed(2)); // rounds to nearest X decimals and converts to string
+console.log(myNum.toExponential()); // returns a string with myNum in exponential notation.
 
-// Hard-coded ❌
-function add() {
-  return 3 + 4;
-}
+// Section 3.1: Number to String
+const stringNum = myNum.toString(); // converts
 
-console.log(add());
+// Section 4: Chaining Methods Together
 
-// Soft-coded / Dynamic ✅
+const rawString = "    JavaScript is fun!    ";
+// remove whitespace at the start and end, swap out "fun" for "awesome", make all upper case
+const processedString = rawString
+  .trim()
+  .replace("fun", "awesome")
+  .toUpperCase();
 
-function minus(num1, num2) {
-  return num1 - num2;
-}
+console.log(processedString);
 
-console.log(minus(10, 3));
+// fix the words by making everything lower case
+const wordsArr = ["heLLo"];
 
-console.log(minus(500, 100));
+casualWordsArr = wordsArr.join(" ").toLowerCase().split(" ");
 
-// A greeter function that uses parameters and template literals.
+console.log(casualWordsArr);
 
-const greeter = (name, timeOfDay) => {
-  // return "Good" + " " + timeOfDay + " " + name;
-  return `Good ${timeOfDay} ${name}`;
-};
+// Bonus: Capitalize only the first letter.
+// console.log(wordsArr.join(" ").charAt(0).toUpperCase()); // H
+// console.log(wordsArr.join(" ").slice(1).toLowerCase()); // ello
 
-console.log(greeter("Henry", "Evening"));
+// Take a number and round it to 2 decimals, convert it to a string, repeat it twice.
 
-console.log(greeter("Bill", "Afternoon"));
+const numExample = myNum.toFixed(2).repeat(2);
+console.log(numExample);
 
-// 1. Not everyone is called Joe ✅
-// 2. It's not always morning ✅
-// 3. Use a template string instead of many strings added together ✅
+// Bonus: Rounding numbers
 
-// Section 5: Implicit Return in Arrow Functions
+console.log(Math.round(123.35)); // Rounding to closest integer
+console.log(Math.ceil(123.45)); // Rounding up
+console.log(Math.floor(123.99)); // Rounding down
 
-// const adder = (num1, num2) => {
-//   return num1 + num2;
-// };
-
-const adder = (num1, num2) => num1 + num2;
-
-console.log(adder(10, 5));
-console.log(adder(256, 123));
-
-// Section 6: Calculator function using Switch
-
-function calculator(num1, num2, operator) {
-  switch (operator) {
-    case "+":
-      return num1 + num2;
-    case "-":
-      return num1 - num2;
-    case "/":
-      return num1 / num2;
-    case "*":
-      return num1 * num2;
-    default:
-      return "Invalid Operator deteced";
-  }
-}
-
-console.log(calculator(10, 5, "+"));
-console.log(calculator(10, 5, "-"));
-console.log(calculator(10, 5, "/"));
-console.log(calculator(10, 5, "*"));
-console.log(calculator(10, 5, "cheese"));
-
-// Section 7: Updating a Global Variabla via a Function
-
-// We're making a game and we want to adjust the player's health.
-
-let health = 100;
-
-const updateHealth = (direction, amount) => {
-  if (direction === "up") {
-    health += amount;
-    if (health > 200) {
-      health = 200;
-    }
-  } else if (direction === "down") {
-    health -= amount;
-    if (health <= 0) {
-      console.log("You died");
-      health = 100;
-    }
-  } else {
-    console.log("error");
-  }
-};
-
-updateHealth("up", 50);
-console.log(health);
-
-updateHealth("up", 300);
-console.log(health);
-
-updateHealth("up", 300);
-console.log(health);
-
-// 1. We want to gain OR lose health ✅
-// 2. It's hard coded to 20. ✅
-// 3. Log "You died" and reset the health to 100 if health reaches 0 ✅
-// 4. Max hp is 200! ✅
-
-// Section 8: Template literal and ternary in a function
-
-// Create a function that checks if a certain fruit is in the array.
-// If it is, console.log "The array does contain the fruit".
-// If it's not, console.log "The array does not contain the fruit."
-
-const fruits = ["Banana", "Apple", "Pear", "Kiwi"];
-
-const checkFruit = (fruit) =>
-  `The array does ${fruits.includes(fruit) ? "" : "not"} include the fruit`;
-
-console.log(checkFruit("Apple"));
-console.log(checkFruit("Grapes"));
+const bigNum = 9348;
+console.log(Math.round(bigNum / 100) * 100);

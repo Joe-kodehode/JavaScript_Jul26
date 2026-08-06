@@ -1,110 +1,132 @@
-// Methods (built-in functions)
+// Lesson 6 - Functions / Methods Recap (and introducing Math.random)
 
-// A method in JavaScript is a built-in function that you use with a specific type of data, like strings, numbers or arrays. It lets you do something with that data—like change it, check it, copy or access part of it. Some methods alter the original piece of data, others don't alter the original!
+// Section 1 - Check if an array includes an item. (function, ternary, array, methods)
 
-// Section 1: String Methods
+const shoppingList = ["milk", "soda", "bread", "cheese", "egg"];
+const videoGames = [
+  "palworld",
+  "minecraft",
+  "red dead redemption 2",
+  "my little pony island adventure",
+  "ghostwire",
+  "cyberpunk 2077",
+  "expedition 33",
+];
 
-const text = "     Hello, JavaScript World World!     ";
+function checkItem(item, array) {
+  return `${item} is${array.includes(item) ? "" : " not"} included in the list`;
+}
 
-console.log(text.trim()); // removes whitespace from both ends of the string, does not alter original
-console.log(text.toUpperCase()); // converts the string to all uppercase
-console.log(text.toLowerCase()); // converts the string to all lowercase
-console.log(text.indexOf("JavaScript")); // returns the starting index of the passed in string
-console.log(text.slice(5, 10)); //extracts characters from index 5-10. Starting index is included, end index is not included. Does not alter the original.
-console.log(text.replace("World", "Universe")); // replaces the first instance of the passed in word, with the new word
-console.log(text.replaceAll("World", "Galaxy")); // replaces all instances of the passed in word, with the new word
-console.log(text.charCodeAt(6)); // unicode
-console.log(text.repeat(3)); // repeats the string
-console.log(text.length); // returns the number of characters in the string. Starts at 1, not 0! We're not checking index!
+console.log(checkItem("soda", shoppingList));
+console.log(checkItem("ghostwire", videoGames));
 
-// Section 1.1: Converting a String into an Array
-console.log(text.trim().split(" "));
+// 1. make it a ternary instead of if/else ✅
+// 2. say the name of the item instead of the word "the item" ✅
+// 3. have the ability to check other arrays, not just shoppingList ✅
 
-// Section 1.2: Converting a String into a number
-let numberString = "123.45xyz";
+// Section 2: Convert a Sentence into kebab-case (functions, methods)
 
-console.log(Number(numberString)); // Return the string turned into a number, returns NaN if any part is invalid
+function toKebabCase(string) {
+  // return string.trim().split(" ").join("-");
+  return string.trim().replaceAll(" ", "-");
+}
 
-console.log(parseInt(numberString)); // Returns the string as an integer (whole number). Will remove any decimal or text
+console.log(toKebabCase("    Hello from the JavaScript   "));
 
-console.log(parseFloat(numberString)); //Returns the string as a float (whole number + decimals). Will remove text
+// Section 3: Checking if a word is a palindrome (functions, methods)
 
-// Section 2: Array Methods
-const colors = ["Red", "Green", "Blue"];
+// racecar // radar
 
-console.log(colors.length);
+function isPalindrome(word) {
+  if (word.toLowerCase() === word.toLowerCase().split("").reverse().join("")) {
+    return `${word} is a palindrome`;
+  } else {
+    return `${word} is not a palindrome`;
+  }
+}
 
-colors.pop(); // remove the last element in the array
-console.log(colors);
-colors.push("Yellow"); // adds a new element to the end of the array
-console.log(colors);
-colors.shift(); // remove the first element in the array
-console.log(colors);
-colors.unshift("Purple"); // adds a new element to the beginning of the array
-console.log(colors);
-colors.splice(0, 2, "Orange", "Pink", "Brown"); // replaces elements in the array. Syntax: splice(starting index, amount to remove, elements to replace with)
-console.log(colors);
-const splicedColors = colors.toSpliced(0, 1, "Chartruse", "Maroon"); // Same as .splice BUT doesn't alter the original!
-console.log(splicedColors);
+// 1. "This" replaced with the actual word ✅
+// 2. Swap out the if/else for a ternary
+// 3. Be able to pass in a word with a captal letter ✅
 
-const unsortedArray = [3, 1, 5, 1, 5, 8, 4, 3];
-// unsortedArray.sort(); // sorts the array, alters the original
-const sortedArray = unsortedArray.toSorted(); // sorts the array, doesn't alter original so we have to store it in a new variable
-console.log(unsortedArray);
-console.log(sortedArray);
-console.log(sortedArray[2]);
-console.log(unsortedArray.at(2)); // returns element at index 2
-console.log(unsortedArray.at(-2)); // returns element 2 in from end of the array
+// DRY - don't repeat yourself!
 
-const reversedArray = sortedArray.toReversed(); // makes a copy of the array and reverses it
-console.log(reversedArray);
-// sortedArray.reverse() // reverses the original array
-// console.log(sortedArray)
+console.log(isPalindrome("Racecar"));
+console.log(isPalindrome("banana"));
+console.log(isPalindrome("radar"));
 
-// Section 2.1: Converting an array into a string
-console.log(colors.join(" ")); // converts our array into a string with a space between each word
+// Section 4: Shorten a string and add "..." at the end (functions, methods)
 
-// Section 3: Number methods
+const shorten = (string, characters) => {
+  if (string.length > characters) {
+    return string.slice(0, characters) + "...";
+  }
+};
 
-const myNum = 3.951923470237;
-console.log(myNum.toFixed(2)); // rounds to nearest X decimals and converts to string
-console.log(myNum.toExponential()); // returns a string with myNum in exponential notation.
+// Decide how long our string should be, when we call the function. (don't hard-code it to 20 in length!)
 
-// Section 3.1: Number to String
-const stringNum = myNum.toString(); // converts
+const myText = "This is a long sentence, probably more than 20 characters";
 
-// Section 4: Chaining Methods Together
+console.log(shorten(myText, 20));
+console.log(shorten(myText, 10));
 
-const rawString = "    JavaScript is fun!    ";
-// remove whitespace at the start and end, swap out "fun" for "awesome", make all upper case
-const processedString = rawString
-  .trim()
-  .replace("fun", "awesome")
-  .toUpperCase();
+// Section 5: Introduction to Math.random()
 
-console.log(processedString);
+// Math.random() is a built in JS method that gives you a random number between 0 (inclusive) and 1 (exclusive)
+// 0.000000000000 - 0.9999999999999
 
-// fix the words by making everything lower case
-const wordsArr = ["heLLo"];
+console.log(Math.random());
 
-casualWordsArr = wordsArr.join(" ").toLowerCase().split(" ");
+// If you want a number between 0 and 9, you can multiply by 10 and use Math.floor() to round down
+console.log(Math.floor(Math.random() * 10));
 
-console.log(casualWordsArr);
+// If you want between 1-10
+console.log(Math.floor(Math.random() * 10) + 1);
 
-// Bonus: Capitalize only the first letter.
-// console.log(wordsArr.join(" ").charAt(0).toUpperCase()); // H
-// console.log(wordsArr.join(" ").slice(1).toLowerCase()); // ello
+// We can use this random number to target a random element in an array
 
-// Take a number and round it to 2 decimals, convert it to a string, repeat it twice.
+const pokemon = [
+  "pikachu",
+  "diglett",
+  "electrode",
+  "machop",
+  "magikarp",
+  "mew",
+  "blastoise",
+  "vaporeon",
+  "psyduck",
+  "meowth",
+];
 
-const numExample = myNum.toFixed(2).repeat(2);
-console.log(numExample);
+const randomIndex = Math.floor(Math.random() * 10);
 
-// Bonus: Rounding numbers
+console.log(`Your random pokemon is: ${pokemon[randomIndex]}`);
 
-console.log(Math.round(123.35)); // Rounding to closest integer
-console.log(Math.ceil(123.45)); // Rounding up
-console.log(Math.floor(123.99)); // Rounding down
+// Section 6: Rock, Paper, Scissors game (function, switch case, Math.random())
 
-const bigNum = 9348;
-console.log(Math.round(bigNum / 100) * 100);
+function rockPaperScissors(playerAnswer, aiAnswer) {
+  switch (playerAnswer + aiAnswer) {
+    case "rock" + "rock":
+    case "paper" + "paper":
+    case "scissors" + "scissors":
+      return "It's a draw";
+    case "rock" + "paper":
+    case "paper" + "scissors":
+    case "scissors" + "rock":
+      return "AI wins";
+    case "rock" + "scissors":
+    case "paper" + "rock":
+    case "scissors" + "paper":
+      return "Player wins";
+    default:
+      return "Error!";
+  }
+}
+
+const answerArray = ["rock", "paper", "scissors"];
+
+const ranNum = Math.floor(Math.random() * 3);
+
+const randomAnswer = answerArray[ranNum];
+
+console.log(rockPaperScissors("paper", randomAnswer));

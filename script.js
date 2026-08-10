@@ -63,4 +63,79 @@ const array = ["Loops", "are", "really", "useful"];
 console.log(makeSentence(array));
 console.log(array.join(" "));
 
-// Break until 13:10
+// Section 5: The 'for of' loop
+
+// a for of loop, loops over an array from start to finish and stores a different element each loop.
+
+const colors = ["red", "green", "blue"];
+
+for (let color of colors) {
+  console.log(color);
+}
+
+// A 'for of' loop, follows the standard rules of a for loop, starting from the beginning, ending at the end and incementing by 1 each loop. We can only change these options in a for loop, not in a 'for of' loop.
+// for (let i = 0; i < colors.length; i++) {
+//   console.log(colors[i]);
+// }
+
+// Section 5: The 'while' loop
+
+// We can use a while loop when we don't know how many times a loop should run.
+
+let count = 1;
+
+while (count <= 5) {
+  console.log(count);
+  count++;
+}
+
+// Guessing game using while loop and math.random
+
+const secretNum = Math.floor(Math.random() * 10) + 1;
+
+console.log(secretNum);
+
+let guess = 0;
+
+while (guess !== secretNum) {
+  guess++;
+  console.log(guess);
+  if (guess === secretNum) {
+    console.log(`You guessed correctly! The number was: ${secretNum}`);
+  }
+}
+
+// Section 6: Create an array of random numbers using a loop.
+
+function makeRandomArray(length, max) {
+  const result = [];
+
+  for (let i = 0; i < length; i++) {
+    const rand = Math.floor(Math.random() * max) + 1;
+    result.push(rand);
+  }
+
+  return result;
+}
+
+console.log(makeRandomArray(100, 50)); // a number between 1-50
+console.log(makeRandomArray(5, 1000)); // a number between 1-1000
+
+const randomNumArray = makeRandomArray(10, 1000);
+console.log(randomNumArray);
+
+// Section 7: Finding the biggest number in the array
+
+function findBiggest(numbersArray) {
+  let biggest = 0;
+
+  for (let num of numbersArray) {
+    if (num > biggest) {
+      biggest = num;
+    }
+  }
+
+  return `The biggest number was: ${biggest}`;
+}
+
+console.log(findBiggest(randomNumArray));

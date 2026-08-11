@@ -1,141 +1,202 @@
-// Loops
+// Objects
 
-// A loop is a way to repeat code without writing it multiple times.
+// Section 1: What is an Object?
 
-// Section 1: Why we use loops.
+// An object stores related data in key-value pairs
 
-const names = ["Tom", "Eric", "Jessica"];
+const person = {
+  name: "Alice",
+  age: 28,
+  job: "designer",
+};
 
-console.log(`Hei ${names[0]}`);
-console.log(`Hei ${names[1]}`);
-console.log(`Hei ${names[2]}`);
+// console.log(person);
+console.log(person.age); // access with dot notation
+console.log(person["age"]); // access with bracket notation
 
-// DRY - Don't repeat yourself!
+// Dot vs bracket:
+// - Use dot when you know the key name at code time: person.name
+// - Use brackets when the key is dynamic or not a valid identifier: person[key]
 
-// Section 1: The 'for loop'
+// Section 2: Creating, Modifying and Deleting
 
-// Where does the loop begin?
-// When does the loop end?
-// What changes each loop?
+person.country = "Norway"; // add a new key value pair
+person.age = 29; // change a value in an existing key
+delete person.country;
 
-for (let i = 0; i < 3; i++) {
-  console.log(`Hei ${names[i]}`);
+console.log(person);
+
+// Section 3: Looping through an object using 'for in' loop.
+
+const user = {
+  name: "Joe",
+  age: 38,
+  location: "Stavanger",
+  hobbies: "gaming",
+};
+
+// for of = array
+// for in = object
+
+for (let key in user) {
+  console.log(key); // logs the key
+  console.log(user[key]); // logs the value
 }
 
-const fruits = ["Apple", "Banana", "Cherry", "Orange", "Kiwi"];
+// console.log(user["name"]);
+// console.log(user["age"]);
+// console.log(user["location"]);
+// console.log(user["hobbies"]);
 
-for (let i = fruits.length - 1; i >= 0; i -= 3) {
-  console.log(fruits[i]);
+// Dynamic key access is useful when you don’t know the property name in advance, like when looping through an object or handling user input.
+
+// Section 4: Nested objects and arrays
+
+const userData = {
+  firstName: "Olav",
+  lastName: "Hansen",
+  age: 31,
+  isMember: true,
+  hobbies: ["Golf", "Hiking", "Cinema"],
+  address: {
+    streetName: "Solskinnsgaten",
+    streetNumber: 38,
+    postCode: 4050,
+  },
+};
+
+// console.log(userData);
+console.log(userData.lastName);
+console.log(userData.hobbies);
+console.log(userData.hobbies[2]);
+console.log(userData.address.streetNumber);
+
+// Section 5: Object Array // Array of Objects
+
+const products = [
+  { productName: "Shirt", productId: 5, stock: 32 },
+  { productName: "Pants", productId: 6, stock: 5 },
+  { productName: "Socks", productId: 10, stock: 22 },
+];
+
+console.log(products[2].stock);
+
+for (let product of products) {
+  console.log(
+    `${product.productName}, Product ID: ${product.productId} has ${product.stock} in stock`,
+  );
 }
 
-// Section 3: Combine Loops with Functions and Methods
+// Section 6: Descriptive Sentences with Objects
 
-// Create a function with a loop inside to greet all the names in an array.
+const people = [
+  {
+    name: "Thomas",
+    isMember: true,
+    age: 23,
+    hobbies: ["cycling", "football", "pool"],
+  },
+  {
+    name: "Susan",
+    isMember: false,
+    age: 26,
+    hobbies: ["jogging", "travelling", "dancing"],
+  },
+  {
+    name: "Monica",
+    isMember: false,
+    age: 21,
+    hobbies: ["skateboarding", "guitar", "concerts"],
+  },
+  {
+    name: "Avery",
+    isMember: true,
+    age: 28,
+    hobbies: ["coding", "games", "memes"],
+  },
+  {
+    name: "Phillip",
+    isMember: true,
+    age: 24,
+    hobbies: ["boxing", "wrestling", "mma"],
+  },
+  {
+    name: "Otto",
+    isMember: true,
+    age: 36,
+    hobbies: ["movies", "cinema", "music", "warhammer", "art", "board games"],
+  },
+  {
+    name: "Annabelle",
+    isMember: false,
+    age: 30,
+    hobbies: ["makeup", "fashion", "shopping", "larping"],
+  },
+  {
+    name: "Cathy",
+    isMember: false,
+    age: 18,
+    hobbies: ["design"],
+  },
+];
 
-const people = ["alice", "BOB", "charlie    ", "    deBbY   "];
-const people2 = ["HenRY", "KeviN   ", "thoMAS   "];
+// Let's write a 'for of' loop which console logs:
+// 1. The persons name ✅
+// 2. The persons age ✅
+// 3. If they are a member ✅
+// 4. A random hobby ✅ ❓
 
-function cleanAndGreet(messyArray) {
-  for (let i = 0; i < messyArray.length; i++) {
-    console.log(messyArray[i].trim().toLowerCase());
-  }
+// "Cathy is 18 years old, is a member and enjoys css"
+
+for (let person of people) {
+  const member = person.isMember ? "" : "not ";
+
+  // random number between 0-person.hobbies.length to target a random hobby
+  const randomNum = Math.floor(Math.random() * person.hobbies.length);
+  console.log(randomNum);
+
+  console.log(
+    `${person.name} is ${person.age} years old, is ${member}a member and enjoys ${person.hobbies[randomNum]}`,
+  );
 }
 
-cleanAndGreet(people);
-cleanAndGreet(people2);
+// Section 7: Working with Object data
 
-// Create a function with a loop to combine elements in an array to be a string. (Making our own .join())
+// Calculate the total age of all the people
 
-function makeSentence(wordsArray) {
-  let sentence = "Loops are really useful";
+let totalAge = 0;
 
-  for (let i = 0; i < wordsArray.length; i++) {
-    sentence += wordsArray[i];
-    if (i < wordsArray.length - 1) {
-      sentence += " ";
-    }
-  }
-
-  return sentence;
+for (let person of people) {
+  totalAge += person.age;
 }
 
-const array = ["Loops", "are", "really", "useful"];
-console.log(makeSentence(array));
-console.log(array.join(" "));
+console.log(totalAge);
 
-// Section 5: The 'for of' loop
+// Section 8: Combining Hobbies using Spread Syntax
 
-// a for of loop, loops over an array from start to finish and stores a different element each loop.
-
-const colors = ["red", "green", "blue"];
-
-for (let color of colors) {
-  console.log(color);
+const allHobbies = [];
+for (let person of people) {
+  allHobbies.push(...person.hobbies);
 }
 
-// A 'for of' loop, follows the standard rules of a for loop, starting from the beginning, ending at the end and incementing by 1 each loop. We can only change these options in a for loop, not in a 'for of' loop.
-// for (let i = 0; i < colors.length; i++) {
-//   console.log(colors[i]);
-// }
+console.log(allHobbies);
 
-// Section 5: The 'while' loop
+// Section 9: Adding new properties to Objects in an Array
 
-// We can use a while loop when we don't know how many times a loop should run.
-
-let count = 1;
-
-while (count <= 5) {
-  console.log(count);
-  count++;
+for (let person of people) {
+  person.deliveryFee = person.isMember ? "Free" : "100kr";
 }
 
-// Guessing game using while loop and math.random
+console.log(people);
 
-const secretNum = Math.floor(Math.random() * 10) + 1;
+// --------------------------------------
+// Summary
+// --------------------------------------
 
-console.log(secretNum);
-
-let guess = 0;
-
-while (guess !== secretNum) {
-  guess++;
-  console.log(guess);
-  if (guess === secretNum) {
-    console.log(`You guessed correctly! The number was: ${secretNum}`);
-  }
-}
-
-// Section 6: Create an array of random numbers using a loop.
-
-function makeRandomArray(length, max) {
-  const result = [];
-
-  for (let i = 0; i < length; i++) {
-    const rand = Math.floor(Math.random() * max) + 1;
-    result.push(rand);
-  }
-
-  return result;
-}
-
-console.log(makeRandomArray(100, 50)); // a number between 1-50
-console.log(makeRandomArray(5, 1000)); // a number between 1-1000
-
-const randomNumArray = makeRandomArray(10, 1000);
-console.log(randomNumArray);
-
-// Section 7: Finding the biggest number in the array
-
-function findBiggest(numbersArray) {
-  let biggest = 0;
-
-  for (let num of numbersArray) {
-    if (num > biggest) {
-      biggest = num;
-    }
-  }
-
-  return `The biggest number was: ${biggest}`;
-}
-
-console.log(findBiggest(randomNumArray));
+// ✅ Objects use key-value pairs to store data.
+// ✅ Dot and bracket notation let you access or update values.
+// ✅ Objects can contain arrays, other objects, or even functions.
+// ✅ You can loop through objects with for...in.
+// ✅ Arrays can contain objects and be used with loops.
+// ✅ Spread syntax can flatten nested arrays.
+// ✅ You can dynamically add or modify object properties.

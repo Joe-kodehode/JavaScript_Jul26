@@ -1,202 +1,186 @@
-// Objects
+// Week 3 recap
 
-// Section 1: What is an Object?
+// Section 1:
 
-// An object stores related data in key-value pairs
+const fruitNames = ["Apple", "Banana", "Mango", "Grapes", "Pear", "Orange"];
 
-const person = {
-  name: "Alice",
-  age: 28,
-  job: "designer",
-};
-
-// console.log(person);
-console.log(person.age); // access with dot notation
-console.log(person["age"]); // access with bracket notation
-
-// Dot vs bracket:
-// - Use dot when you know the key name at code time: person.name
-// - Use brackets when the key is dynamic or not a valid identifier: person[key]
-
-// Section 2: Creating, Modifying and Deleting
-
-person.country = "Norway"; // add a new key value pair
-person.age = 29; // change a value in an existing key
-delete person.country;
-
-console.log(person);
-
-// Section 3: Looping through an object using 'for in' loop.
-
-const user = {
-  name: "Joe",
-  age: 38,
-  location: "Stavanger",
-  hobbies: "gaming",
-};
-
-// for of = array
-// for in = object
-
-for (let key in user) {
-  console.log(key); // logs the key
-  console.log(user[key]); // logs the value
+for (let i = 0; i < fruitNames.length; i += 2) {
+  console.log(fruitNames[i]);
 }
 
-// console.log(user["name"]);
-// console.log(user["age"]);
-// console.log(user["location"]);
-// console.log(user["hobbies"]);
-
-// Dynamic key access is useful when you don’t know the property name in advance, like when looping through an object or handling user input.
-
-// Section 4: Nested objects and arrays
-
-const userData = {
-  firstName: "Olav",
-  lastName: "Hansen",
-  age: 31,
-  isMember: true,
-  hobbies: ["Golf", "Hiking", "Cinema"],
-  address: {
-    streetName: "Solskinnsgaten",
-    streetNumber: 38,
-    postCode: 4050,
-  },
-};
-
-// console.log(userData);
-console.log(userData.lastName);
-console.log(userData.hobbies);
-console.log(userData.hobbies[2]);
-console.log(userData.address.streetNumber);
-
-// Section 5: Object Array // Array of Objects
-
-const products = [
-  { productName: "Shirt", productId: 5, stock: 32 },
-  { productName: "Pants", productId: 6, stock: 5 },
-  { productName: "Socks", productId: 10, stock: 22 },
-];
-
-console.log(products[2].stock);
-
-for (let product of products) {
-  console.log(
-    `${product.productName}, Product ID: ${product.productId} has ${product.stock} in stock`,
-  );
+for (let fruit of fruitNames) {
+  console.log(fruit);
 }
 
-// Section 6: Descriptive Sentences with Objects
+// Section 2: Looping with conditions
 
-const people = [
+const numbers = [12, 5, 8, 130, 44, 3, 22];
+
+for (let number of numbers) {
+  if (number < 10) continue;
+  if (number > 100) break;
+
+  console.log(number);
+}
+
+// Section 3: The while loop
+
+// 1-10
+const randomNumber = Math.floor(Math.random() * 10) + 1;
+
+let guess = 0;
+
+// while the condition comes back true, the loop will run. When it comes back false, the loop stops. Make sure it will eventually come back false!!
+while (guess !== randomNumber) {
+  guess++;
+  console.log(`Guessing: ${guess}`);
+  if (guess === randomNumber) {
+    console.log(`Correct! The number was: ${randomNumber}`);
+  }
+}
+
+// Section 4: Object review
+
+const book = {
+  title: "The Hobbit",
+  author: "J.R.R. Tolkien",
+  pages: 310,
+};
+
+console.log(book.pages); // dot notation
+console.log(book["pages"]); // bracket notation
+
+console.log(book);
+// updating an existing value
+book.pages += 10;
+
+console.log(book);
+console.log(book.pages);
+
+// creating a completely new key value pair
+// published    1937
+book.published = 1937;
+
+console.log(book);
+
+// Section 5: Looping through an object using dynamic keys
+
+// a 'for in' loop, loops over an entire object.
+// we make a "key" variable which will hold a different key each loop
+// using bracket notation, we can also target the values of those keys
+
+for (let key in book) {
+  console.log(key);
+  console.log(book[key]);
+}
+
+// book["title"];
+// book["author"];
+// book["pages"];
+// book["published"];
+
+// Section 6: Array of Objects
+
+const fruits = [
   {
-    name: "Thomas",
-    isMember: true,
-    age: 23,
-    hobbies: ["cycling", "football", "pool"],
+    name: "Apple",
+    color: "Red",
+    calories: 52,
+    price: 3.5,
+    country: "USA",
   },
   {
-    name: "Susan",
-    isMember: false,
-    age: 26,
-    hobbies: ["jogging", "travelling", "dancing"],
+    name: "Banana",
+    color: "Yellow",
+    calories: 89,
+    price: 1.2,
+    country: "Ecuador",
   },
   {
-    name: "Monica",
-    isMember: false,
-    age: 21,
-    hobbies: ["skateboarding", "guitar", "concerts"],
+    name: "Orange",
+    color: "Orange",
+    calories: 47,
+    price: 2.8,
+    country: "Spain",
   },
   {
-    name: "Avery",
-    isMember: true,
-    age: 28,
-    hobbies: ["coding", "games", "memes"],
+    name: "Strawberry",
+    color: "Red",
+    calories: 32,
+    price: 6.0,
+    country: "Mexico",
   },
   {
-    name: "Phillip",
-    isMember: true,
-    age: 24,
-    hobbies: ["boxing", "wrestling", "mma"],
+    name: "Mango",
+    color: "Orange",
+    calories: 60,
+    price: 4.0,
+    country: "India",
   },
   {
-    name: "Otto",
-    isMember: true,
-    age: 36,
-    hobbies: ["movies", "cinema", "music", "warhammer", "art", "board games"],
+    name: "Grapes",
+    color: "Green",
+    calories: 69,
+    price: 1,
+    country: "Italy",
   },
   {
-    name: "Annabelle",
-    isMember: false,
-    age: 30,
-    hobbies: ["makeup", "fashion", "shopping", "larping"],
-  },
-  {
-    name: "Cathy",
-    isMember: false,
-    age: 18,
-    hobbies: ["design"],
+    name: "Pineapple",
+    color: "Brown",
+    calories: 50,
+    price: 3.0,
+    country: "Costa Rica",
   },
 ];
 
-// Let's write a 'for of' loop which console logs:
-// 1. The persons name ✅
-// 2. The persons age ✅
-// 3. If they are a member ✅
-// 4. A random hobby ✅ ❓
+// DRY - Don't repeat yourself
 
-// "Cathy is 18 years old, is a member and enjoys css"
-
-for (let person of people) {
-  const member = person.isMember ? "" : "not ";
-
-  // random number between 0-person.hobbies.length to target a random hobby
-  const randomNum = Math.floor(Math.random() * person.hobbies.length);
-  console.log(randomNum);
-
-  console.log(
-    `${person.name} is ${person.age} years old, is ${member}a member and enjoys ${person.hobbies[randomNum]}`,
-  );
+for (let fruit of fruits) {
+  console.log(`${fruit.name} is a ${fruit.color} fruit from ${fruit.country}`);
 }
 
-// Section 7: Working with Object data
+// Apple is a red fruit from USA
 
-// Calculate the total age of all the people
+// Describe each fruit!
+// name
+// color
+// country
 
-let totalAge = 0;
+// Section 7: Find the cheapest fruit
 
-for (let person of people) {
-  totalAge += person.age;
+// loop over the array
+// compare prices
+// after the loop, console.log the cheapest fruit
+// make a variable that updates to hold the cheapest fruit's name
+// make a variable that updates to hold the cheapest fruit's price
+
+let cheapestName = "";
+let cheapestPrice = Infinity;
+
+for (let fruit of fruits) {
+  if (fruit.price < cheapestPrice) {
+    cheapestName = fruit.name;
+    cheapestPrice = fruit.price;
+  }
 }
 
-console.log(totalAge);
+console.log(cheapestName, cheapestPrice);
 
-// Section 8: Combining Hobbies using Spread Syntax
+// Section 8: Adding and Removing properties in a loop
 
-const allHobbies = [];
-for (let person of people) {
-  allHobbies.push(...person.hobbies);
+for (let fruit of fruits) {
+  fruit.good = true;
 }
 
-console.log(allHobbies);
-
-// Section 9: Adding new properties to Objects in an Array
-
-for (let person of people) {
-  person.deliveryFee = person.isMember ? "Free" : "100kr";
+for (let fruit of fruits) {
+  delete fruit.good;
 }
+console.log(fruits);
 
-console.log(people);
+// Section 9: Describe a fruit using a function
 
-// --------------------------------------
-// Summary
-// --------------------------------------
+const describeFruit = (fruit) =>
+  `${fruit.name} contains ${fruit.calories} calories and costs ${fruit.price}kr per kg.`;
 
-// ✅ Objects use key-value pairs to store data.
-// ✅ Dot and bracket notation let you access or update values.
-// ✅ Objects can contain arrays, other objects, or even functions.
-// ✅ You can loop through objects with for...in.
-// ✅ Arrays can contain objects and be used with loops.
-// ✅ Spread syntax can flatten nested arrays.
-// ✅ You can dynamically add or modify object properties.
+console.log(describeFruit(fruits[0]));
+console.log(describeFruit(fruits[5]));
